@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loading… · Vitalbloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+  <!-- Marked.js for rendering markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5 6 8c0 2.5 1.5 4.5 3.5 5.5L9 20h6l-.5-6.5C16.5 12.5 18 10.5 18 8c0-3-2.5-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/></svg></div>
+        <span class="logo-name">vital<span>bloom</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#biohacks">Biohacks</a></li>
+        <li><a href="/#protocols">Protocols</a></li>
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/#newsletter" class="nav-cta">Subscribe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="article-hero" style="max-width:720px;margin:0 auto;padding:3.5rem 2rem 2rem">
+    <a href="/articles" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ts);text-decoration:none;margin-bottom:1.5rem">← All articles</a>
+    <div id="hero-content"><div style="height:200px" class="skeleton"></div></div>
+  </div>
+
+  <div id="article-body" style="max-width:720px;margin:0 auto;padding:0 2rem 4rem">
+    <div style="height:400px" class="skeleton"></div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="flogo">vital<span>bloom</span></div>
+      <div class="fdisc">For information and education only. Not medical advice.</div>
+    </div>
+    <div class="flinks"><a href="/articles">Articles</a><a href="/#newsletter">Newsletter</a></div>
+  </footer>
+
+<script>
+const CAT_CLASS={'Longevity':'tg','Metabolic health':'ta','Neuroscience':'tp','Sleep science':'tb','Gut microbiome':'ta','Movement':'tg','Nutrition':'tg','Recovery':'tb'};
+
+async function loadArticle() {
+  // Get slug from URL path e.g. /articles/my-article-slug
+  const slug = location.pathname.replace(/^\/articles\//, '').replace(/\/$/, '');
+  if (!slug) { location.href = '/articles'; return; }
+
+  try {
+    const res = await fetch(`/articles/${slug}.json`);
+    if (!res.ok) throw new Error('not found');
+    const a = await res.json();
+
+    document.title = `${a.title} · Vitalbloom`;
+
+    document.getElementById('hero-content').innerHTML = `
+      <span class="ctag ${CAT_CLASS[a.category]||'tg'}" style="display:inline-block;margin-bottom:1rem">${a.category}</span>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:40px;line-height:1.15;letter-spacing:-0.5px;margin-bottom:1rem">${a.title}</h1>
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:var(--tm)">
+        <span>${a.readTime}</span>
+        <span style="width:3px;height:3px;border-radius:50%;background:var(--brm);display:inline-block"></span>
+        <span>${a.date}</span>
+      </div>`;
+
+    document.getElementById('article-body').innerHTML = marked.parse(a.body);
+
+  } catch(e) {
+    document.getElementById('hero-content').innerHTML = '<h1 style="font-family:\'DM Serif Display\',serif">Article not found</h1><p><a href="/articles">← Back to all articles</a></p>';
+    document.getElementById('article-body').innerHTML = '';
+  }
+}
+
+loadArticle();
+</script>
+
+<style>
+  #article-body h2{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;margin:2.5rem 0 1rem}
+  #article-body h3{font-size:18px;font-weight:500;margin:2rem 0 .75rem}
+  #article-body p{font-size:16px;color:var(--ts);line-height:1.8;margin-bottom:1.25rem}
+  #article-body strong{color:var(--tx);font-weight:500}
+  #article-body ul,#article-body ol{margin:0 0 1.25rem 1.5rem}
+  #article-body li{font-size:16px;color:var(--ts);line-height:1.75;margin-bottom:.4rem}
+  #article-body blockquote{border-left:3px solid var(--g300);margin:2rem 0;padding:.75rem 1.5rem;background:var(--g50);border-radius:0 var(--rm) var(--rm) 0}
+  #article-body blockquote p{color:var(--g700);font-style:italic;margin:0}
+  #article-body hr{border:none;border-top:0.5px solid var(--br);margin:2.5rem 0}
+</style>
+</body>
+</html>

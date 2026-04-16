@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "mitochondria-metabolic-engine",
+    "title": "Your mitochondria are your metabolic engine — here's how to tune them",
+    "description": "Mitochondria aren't just the powerhouse of the cell. New research reveals simple habits that measurably improve their function within weeks.",
+    "category": "Metabolic health",
+    "readTime": "8 min read",
+    "date": "April 6, 2025",
+    "featured": true
+  },
+  {
+    "slug": "cold-exposure-dopamine",
+    "title": "Cold exposure and your brain: the dopamine connection",
+    "description": "Just 2–3 minutes in cold water can spike dopamine by up to 250% — and unlike caffeine, the effect lasts for hours without a crash.",
+    "category": "Neuroscience",
+    "readTime": "5 min read",
+    "date": "April 9, 2025",
+    "featured": false
+  },
+  {
+    "slug": "gut-brain-axis",
+    "title": "The gut-brain axis: why your stomach is your second brain",
+    "description": "95% of your serotonin is produced in the gut. Discover how fibre diversity and fermented foods directly shape mood and cognition.",
+    "category": "Gut microbiome",
+    "readTime": "6 min read",
+    "date": "April 11, 2025",
+    "featured": false
+  }
+]

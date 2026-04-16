@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Articles · Vitalbloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5 6 8c0 2.5 1.5 4.5 3.5 5.5L9 20h6l-.5-6.5C16.5 12.5 18 10.5 18 8c0-3-2.5-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/></svg></div>
+        <span class="logo-name">vital<span>bloom</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#biohacks">Biohacks</a></li>
+        <li><a href="/#protocols">Protocols</a></li>
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/#newsletter" class="nav-cta">Subscribe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page" style="padding-top:3.5rem">
+    <h1 style="font-family:'DM Serif Display',serif;font-size:40px;font-weight:400;margin-bottom:.5rem">All articles</h1>
+    <p id="count" style="font-size:16px;color:var(--ts);margin-bottom:2rem"></p>
+    <div class="filter-row" id="filters"></div>
+    <div class="grid3" id="grid"></div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="flogo">vital<span>bloom</span></div>
+      <div class="fdisc">For information and education only. Not medical advice.</div>
+    </div>
+    <div class="flinks"><a href="/articles">Articles</a><a href="/#newsletter">Newsletter</a></div>
+  </footer>
+
+<script>
+const CAT_CLASS={'Longevity':'tg','Metabolic health':'ta','Neuroscience':'tp','Sleep science':'tb','Gut microbiome':'ta','Movement':'tg','Nutrition':'tg','Recovery':'tb'};
+let allArticles = [];
+let activeFilter = 'All';
+
+async function init() {
+  const res = await fetch('/articles/index.json');
+  allArticles = await res.json();
+  allArticles.sort((a,b) => new Date(b.date) - new Date(a.date));
+  document.getElementById('count').textContent = `${allArticles.length} pieces of science-backed health writing`;
+
+  const cats = ['All', ...new Set(allArticles.map(a => a.category))];
+  document.getElementById('filters').innerHTML = cats.map(c =>
+    `<button class="filter-pill${c==='All'?' active':''}" data-cat="${c}">${c}</button>`
+  ).join('');
+
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.cat;
+      renderGrid();
+    });
+  });
+  renderGrid();
+}
+
+function renderGrid() {
+  const filtered = activeFilter === 'All' ? allArticles : allArticles.filter(a => a.category === activeFilter);
+  document.getElementById('grid').innerHTML = filtered.map(a => `
+    <a href="/articles/${a.slug}" class="card">
+      <span class="ctag ${CAT_CLASS[a.category]||'tg'}">${a.category}</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:18px;line-height:1.3;margin-bottom:.6rem;font-weight:400">${a.title}</h2>
+      <p style="font-size:13px;color:var(--ts);line-height:1.6">${a.description}</p>
+      <div class="cmeta"><span>${a.readTime}</span><div class="dot"></div><span>${a.date}</span></div>
+    </a>`).join('');
+}
+
+init();
+</script>
+</body>
+</html>

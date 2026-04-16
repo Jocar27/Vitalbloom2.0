@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Science-backed health insights and biohacking strategies — explained clearly."/>
+  <title>Vitalbloom — Optimise Your Biology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --g50:#E1F5EE;--g100:#9FE1CB;--g300:#5DCAA5;--g500:#1D9E75;--g700:#0F6E56;--g900:#085041;
+      --a50:#FAEEDA;--a200:#FAC775;--a500:#EF9F27;--a700:#854F0B;
+      --p50:#EEEDFE;--p200:#AFA9EC;--p500:#7F77DD;--p700:#3C3489;
+      --c50:#FAECE7;--c300:#F0997B;--c700:#712B13;
+      --b50:#E6F1FB;--b500:#378ADD;--b700:#185FA5;
+      --tx:#1a1a18;--ts:#5a5a55;--tm:#9a9a94;
+      --bg:#faf9f6;--bgc:#ffffff;--bgs:#f3f2ee;
+      --br:rgba(30,30,20,0.1);--brm:rgba(30,30,20,0.18);
+      --rm:10px;--rl:16px;--rxl:22px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.93);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--br);padding:0 2rem;}
+    .nav-inner{max-width:1040px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-icon{width:34px;height:34px;background:var(--g500);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    .logo-icon svg{width:20px;height:20px;fill:white;}
+    .logo-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--tx);}
+    .logo-name span{color:var(--g500);}
+    .nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none;}
+    .nav-links a{font-size:14px;color:var(--ts);text-decoration:none;transition:color .15s;}
+    .nav-links a:hover{color:var(--tx);}
+    .nav-cta{font-size:13px;padding:7px 18px;background:var(--g500);color:white!important;border-radius:999px;font-weight:500;}
+    .nav-cta:hover{background:var(--g700)!important;}
+
+    /* PAGE */
+    .page{max-width:1040px;margin:0 auto;padding:0 2rem;}
+
+    /* HERO */
+    .hero{max-width:1040px;margin:0 auto;padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--g700);background:var(--g50);border:0.5px solid var(--g300);padding:5px 14px;border-radius:999px;margin-bottom:1.25rem;}
+    .eyebrow::before{content:'';width:6px;height:6px;background:var(--g500);border-radius:50%;}
+    .hero h1{font-family:'DM Serif Display',serif;font-size:52px;line-height:1.1;letter-spacing:-1px;margin-bottom:1.25rem;}
+    .hero h1 em{font-style:italic;color:var(--g500);}
+    .hero-sub{font-size:17px;color:var(--ts);line-height:1.7;margin-bottom:2rem;font-weight:300;}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .tag{font-size:12px;padding:5px 14px;border-radius:999px;border:0.5px solid;}
+    .tg{background:var(--g50);color:var(--g700);border-color:var(--g300);}
+    .ta{background:var(--a50);color:var(--a700);border-color:var(--a200);}
+    .tp{background:var(--p50);color:var(--p700);border-color:var(--p200);}
+    .tb{background:var(--b50);color:var(--b700);border-color:var(--b500);}
+    .tc{background:var(--c50);color:var(--c700);border-color:var(--c300);}
+
+    /* HERO CARD */
+    .hero-stack{position:relative;height:300px;}
+    .hback{position:absolute;top:20px;left:20px;right:-12px;bottom:-12px;background:var(--g50);border-radius:var(--rxl);border:0.5px solid var(--g300);}
+    .hmid{position:absolute;top:10px;left:10px;right:-6px;bottom:-6px;background:var(--bgc);border-radius:var(--rxl);border:0.5px solid var(--br);}
+    .hfront{position:absolute;inset:0;background:var(--bgc);border-radius:var(--rxl);border:0.5px solid var(--br);padding:1.75rem;}
+    .hfront-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--tm);margin-bottom:12px;}
+    .hfront-stat{font-family:'DM Serif Display',serif;font-size:52px;color:var(--g500);line-height:1;margin-bottom:4px;}
+    .hfront-desc{font-size:14px;color:var(--ts);margin-bottom:1.5rem;line-height:1.5;}
+    .bars{display:flex;flex-direction:column;gap:10px;}
+    .bar-row label{font-size:12px;color:var(--ts);display:flex;justify-content:space-between;margin-bottom:5px;}
+    .bar-track{height:6px;background:var(--bgs);border-radius:999px;overflow:hidden;}
+    .bar-fill{height:100%;border-radius:999px;background:var(--g500);}
+    .bar-fill.am{background:var(--a500);}
+    .bar-fill.pu{background:var(--p500);}
+
+    /* SECTION */
+    .sec-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem;}
+    .sec-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--tm);}
+    .sec-link{font-size:13px;color:var(--g500);text-decoration:none;}
+    hr.div{border:none;border-top:0.5px solid var(--br);margin:3rem 0;}
+
+    /* CARDS */
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:3rem;}
+    .card{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rl);padding:1.5rem;transition:border-color .15s,box-shadow .15s;text-decoration:none;color:inherit;display:block;cursor:pointer;}
+    .card:hover{border-color:var(--brm);box-shadow:0 4px 20px rgba(0,0,0,.06);}
+    .card-wide{grid-column:span 2;}
+    .ctag{display:inline-block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;padding:4px 12px;border-radius:999px;margin-bottom:1rem;}
+    .card h2{font-family:'DM Serif Display',serif;font-size:20px;line-height:1.3;margin-bottom:.75rem;font-weight:400;}
+    .card p{font-size:14px;color:var(--ts);line-height:1.65;}
+    .cmeta{display:flex;align-items:center;gap:8px;margin-top:1.25rem;font-size:12px;color:var(--tm);}
+    .dot{width:3px;height:3px;border-radius:50%;background:var(--brm);}
+    .cover-inner{display:grid;grid-template-columns:3fr 2fr;gap:2rem;align-items:center;}
+    .big-stat{font-family:'DM Serif Display',serif;font-size:52px;color:var(--g500);line-height:1;margin-bottom:6px;}
+    .big-stat-lbl{font-size:13px;color:var(--ts);line-height:1.5;margin-bottom:1.5rem;}
+    .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .msn{font-family:'DM Serif Display',serif;font-size:26px;color:var(--tx);}
+    .msd{font-size:12px;color:var(--ts);margin-top:2px;}
+
+    /* TIPS */
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3rem;}
+    .tip{background:var(--bgs);border:0.5px solid var(--br);border-radius:var(--rl);padding:1.5rem;}
+    .tip-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+    .tip h3{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;margin-bottom:.6rem;}
+    .tip p{font-size:14px;color:var(--ts);line-height:1.6;}
+    .tip-sci{display:inline-block;margin-top:1rem;font-size:12px;font-weight:500;}
+
+    /* PROTOCOL */
+    .protocol{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rxl);padding:2rem 2.5rem;margin-bottom:3rem;}
+    .proto-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;gap:1rem;}
+    .protocol h2{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;}
+    .proto-sub{font-size:14px;color:var(--ts);margin-top:4px;}
+    .proto-badge{font-size:12px;background:var(--a50);color:var(--a700);padding:6px 16px;border-radius:999px;white-space:nowrap;border:0.5px solid var(--a200);}
+    .step{display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:0.5px solid var(--br);align-items:flex-start;}
+    .step:last-child{border-bottom:none;}
+    .step-num{min-width:32px;height:32px;border-radius:50%;background:var(--g50);color:var(--g700);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:2px;border:0.5px solid var(--g300);}
+    .step-body strong{display:block;font-size:15px;font-weight:500;margin-bottom:4px;}
+    .step-body span{font-size:14px;color:var(--ts);line-height:1.6;}
+
+    /* ARTICLE LIST */
+    .alist{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rl);overflow:hidden;margin-bottom:3rem;}
+    .arow{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 1.5rem;border-bottom:0.5px solid var(--br);text-decoration:none;color:inherit;transition:background .12s;cursor:pointer;}
+    .arow:last-child{border-bottom:none;}
+    .arow:hover{background:var(--bgs);}
+    .anum{font-family:'DM Serif Display',serif;font-size:20px;color:var(--brm);min-width:30px;}
+    .abody{flex:1;}
+    .abody h3{font-size:15px;font-weight:500;margin-bottom:3px;}
+    .abody p{font-size:13px;color:var(--tm);}
+    .aarrow{color:var(--tm);font-size:16px;}
+
+    /* DATA STRIP */
+    .strip{background:var(--g900);border-radius:var(--rxl);padding:2.5rem;margin-bottom:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+    .snum{font-family:'DM Serif Display',serif;font-size:38px;color:var(--g100);line-height:1;margin-bottom:6px;}
+    .slbl{font-size:13px;color:rgba(159,225,203,.75);line-height:1.45;}
+
+    /* NEWSLETTER */
+    .nl{background:var(--g50);border:0.5px solid var(--g300);border-radius:var(--rxl);padding:3rem;text-align:center;margin-bottom:3rem;}
+    .nl h2{font-family:'DM Serif Display',serif;font-size:30px;font-weight:400;color:var(--g900);margin-bottom:8px;}
+    .nl p{font-size:15px;color:var(--g700);margin-bottom:1.75rem;}
+    .nl-form{display:flex;gap:8px;max-width:440px;margin:0 auto;}
+    .nl-form input{flex:1;padding:11px 16px;border-radius:var(--rm);border:0.5px solid var(--g300);background:white;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--g900);outline:none;}
+    .nl-form input::placeholder{color:var(--g300);}
+    .nl-form button{padding:11px 22px;background:var(--g500);color:white;border:none;border-radius:var(--rm);font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;}
+    .nl-note{font-size:12px;color:var(--g700);margin-top:10px;opacity:.7;}
+
+    /* FOOTER */
+    footer{border-top:0.5px solid var(--br);padding:2.5rem 2rem;max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .flogo{font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:4px;}
+    .flogo span{color:var(--g500);}
+    .fdisc{font-size:12px;color:var(--tm);max-width:360px;line-height:1.5;}
+    .flinks{display:flex;gap:1.5rem;}
+    .flinks a{font-size:13px;color:var(--ts);text-decoration:none;}
+
+    /* LOADING SKELETON */
+    .skeleton{background:linear-gradient(90deg,var(--bgs) 25%,var(--br) 50%,var(--bgs) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    @media(max-width:768px){
+      .hero{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.5rem;}
+      .hero h1{font-size:36px;}
+      .grid2{grid-template-columns:1fr;}
+      .card-wide{grid-column:span 1;}
+      .cover-inner{grid-template-columns:1fr;}
+      .grid3{grid-template-columns:1fr;}
+      .strip{grid-template-columns:repeat(2,1fr);}
+      .page{padding:0 1.25rem;}
+      .nl-form{flex-direction:column;}
+      .nav-links li:not(:last-child){display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5 6 8c0 2.5 1.5 4.5 3.5 5.5L9 20h6l-.5-6.5C16.5 12.5 18 10.5 18 8c0-3-2.5-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/></svg></div>
+      <span class="logo-name">vital<span>bloom</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#biohacks">Biohacks</a></li>
+      <li><a href="#protocols">Protocols</a></li>
+      <li><a href="/articles">Articles</a></li>
+      <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="eyebrow">Science-backed wellness</div>
+    <h1>Optimise your biology.<br><em>Live with intention.</em></h1>
+    <p class="hero-sub">Health insights and biohacking strategies — explained clearly, so you can actually use them. No jargon, no fads, just what works.</p>
+    <div class="tags">
+      <span class="tag tg">Longevity</span>
+      <span class="tag ta">Metabolic health</span>
+      <span class="tag tp">Neuroscience</span>
+      <span class="tag tb">Sleep science</span>
+      <span class="tag tc">Gut microbiome</span>
+    </div>
+  </div>
+  <div>
+    <div class="hero-stack">
+      <div class="hback"></div><div class="hmid"></div>
+      <div class="hfront">
+        <div class="hfront-label">Weekly health snapshot</div>
+        <div class="hfront-stat">87</div>
+        <div class="hfront-desc">Avg. recovery score across our community this week</div>
+        <div class="bars">
+          <div class="bar-row"><label><span>Sleep quality</span><span>91%</span></label><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div></div>
+          <div class="bar-row"><label><span>HRV trend</span><span>78%</span></label><div class="bar-track"><div class="bar-fill am" style="width:78%"></div></div></div>
+          <div class="bar-row"><label><span>Zone 2 sessions</span><span>64%</span></label><div class="bar-track"><div class="bar-fill pu" style="width:64%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="page">
+  <div class="sec-hdr">
+    <span class="sec-label">Featured this week</span>
+    <a href="/articles" class="sec-link">View all →</a>
+  </div>
+  <div class="grid2" id="featured-grid">
+    <div class="card card-wide"><div style="height:120px" class="skeleton"></div></div>
+    <div class="card"><div style="height:80px" class="skeleton"></div></div>
+    <div class="card"><div style="height:80px" class="skeleton"></div></div>
+  </div>
+</section>
+
+<!-- DATA STRIP -->
+<section class="page">
+  <div class="strip">
+    <div><div class="snum">500+</div><div class="slbl">Peer-reviewed studies reviewed annually</div></div>
+    <div><div class="snum">38k</div><div class="slbl">Readers optimising their biology weekly</div></div>
+    <div><div class="snum">12</div><div class="slbl">Core biohacking protocols on the site</div></div>
+    <div><div class="snum">0</div><div class="slbl">Sponsored supplements or paid placements</div></div>
+  </div>
+</section>
+
+<!-- BIOHACKS -->
+<section class="page" id="biohacks">
+  <div class="sec-hdr"><span class="sec-label">Daily biohacks</span></div>
+  <div class="grid3">
+    <div class="tip">
+      <div class="tip-icon" style="background:var(--g50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#1D9E75"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3>Morning light exposure</h3>
+      <p>Get outside within 30 minutes of waking. Natural sunlight signals your suprachiasmatic nucleus to reset cortisol and melatonin timing for the whole day.</p>
+      <span class="tip-sci" style="color:var(--g700)">↗ Anchors circadian rhythm · Improves sleep quality</span>
+    </div>
+    <div class="tip">
+      <div class="tip-icon" style="background:var(--p50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" stroke="#534AB7" stroke-width="2"/><line x1="6" y1="1" x2="6" y2="4" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="1" x2="10" y2="4" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="1" x2="14" y2="4" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3>Strategic caffeine timing</h3>
+      <p>Delaying your first coffee by 90–120 minutes after waking allows adenosine to clear, preventing the mid-afternoon energy crash most people experience.</p>
+      <span class="tip-sci" style="color:var(--p700)">↗ Sustained alertness · Fewer crashes</span>
+    </div>
+    <div class="tip">
+      <div class="tip-icon" style="background:var(--a50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#854F0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Time-restricted eating</h3>
+      <p>Compressing meals into an 8–10 hour window lets your cells run autophagy — a cellular clean-up process linked to longevity and reduced inflammation.</p>
+      <span class="tip-sci" style="color:var(--a700)">↗ Metabolic health · Cellular repair</span>
+    </div>
+  </div>
+</section>
+
+<hr class="div" style="max-width:1040px;margin:0 auto 3rem;">
+
+<!-- PROTOCOL -->
+<section class="page" id="protocols">
+  <div class="sec-hdr"><span class="sec-label">Today's protocol</span></div>
+  <div class="protocol">
+    <div class="proto-hdr">
+      <div><h2>The 5-pillar morning reset</h2><p class="proto-sub">Takes 20 minutes. Backed by circadian biology and performance science.</p></div>
+      <span class="proto-badge">Beginner friendly</span>
+    </div>
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Hydrate on waking — 500ml water (2 min)</strong><span>Your body loses ~1 litre overnight. Even mild dehydration impairs cognitive function by up to 15%. Add a pinch of sea salt for electrolytes.</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Get outside for natural sunlight (5–10 min)</strong><span>No sunglasses. Light hitting your retinas triggers cells that signal the brain's master clock to synchronise cortisol, melatonin, and body temperature.</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Movement before screens (5 min)</strong><span>A short walk raises BDNF — brain-derived neurotrophic factor — before the cognitive load of the day begins.</span></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Eat 30–40g protein within 1 hour</strong><span>Initiates muscle protein synthesis, stabilises blood glucose, and reduces ghrelin signalling throughout the day.</span></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><strong>Delay caffeine until 90 minutes post-waking</strong><span>Cortisol peaks naturally 30–45 minutes after waking. Caffeine during this window blunts both the cortisol response and the caffeine benefit.</span></div></div>
+  </div>
+</section>
+
+<!-- RECENT ARTICLES (dynamic) -->
+<section class="page">
+  <div class="sec-hdr">
+    <span class="sec-label">Deeper reads</span>
+    <a href="/articles" class="sec-link">All articles →</a>
+  </div>
+  <div class="alist" id="article-list">
+    <div class="arow"><div style="height:36px;width:100%" class="skeleton"></div></div>
+    <div class="arow"><div style="height:36px;width:100%" class="skeleton"></div></div>
+    <div class="arow"><div style="height:36px;width:100%" class="skeleton"></div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="page" id="newsletter">
+  <div class="nl">
+    <h2>Weekly dose of clarity</h2>
+    <p>One email, every Sunday. The week's best health science — no jargon, no fluff.</p>
+    <div class="nl-form">
+      <input type="email" id="nl-email" placeholder="your@email.com"/>
+      <button id="nl-btn">Subscribe</button>
+    </div>
+    <p class="nl-note">Join 38,000+ readers. Unsubscribe any time.</p>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="flogo">vital<span>bloom</span></div>
+    <div class="fdisc">For information and education only. Nothing on this site constitutes medical advice. Always consult a qualified health professional before making changes to your health routines.</div>
+  </div>
+  <div class="flinks">
+    <a href="/articles">Articles</a>
+    <a href="#newsletter">Newsletter</a>
+  </div>
+</footer>
+
+<script>
+const CAT_CLASS = {
+  'Longevity':'tg','Metabolic health':'ta','Neuroscience':'tp',
+  'Sleep science':'tb','Gut microbiome':'ta','Movement':'tg','Nutrition':'tg','Recovery':'tb'
+};
+
+async function loadArticles() {
+  try {
+    const res = await fetch('/articles/index.json');
+    const articles = await res.json();
+
+    // Featured grid
+    const grid = document.getElementById('featured-grid');
+    const sorted = articles.sort((a,b) => new Date(b.date) - new Date(a.date));
+    const featured = sorted.find(a => a.featured) || sorted[0];
+    const rest = sorted.filter(a => a.slug !== featured.slug).slice(0,2);
+
+    grid.innerHTML = `
+      <a href="/articles/${featured.slug}" class="card card-wide">
+        <div class="cover-inner">
+          <div>
+            <span class="ctag ${CAT_CLASS[featured.category]||'tg'}">${featured.category}</span>
+            <h2>${featured.title}</h2>
+            <p>${featured.description}</p>
+            <div class="cmeta"><span>${featured.readTime}</span><div class="dot"></div><span>${featured.date}</span></div>
+          </div>
+        </div>
+      </a>
+      ${rest.map(a=>`
+        <a href="/articles/${a.slug}" class="card">
+          <span class="ctag ${CAT_CLASS[a.category]||'tg'}">${a.category}</span>
+          <h2>${a.title}</h2>
+          <p>${a.description}</p>
+          <div class="cmeta"><span>${a.readTime}</span><div class="dot"></div><span>${a.date}</span></div>
+        </a>`).join('')}`;
+
+    // Article list
+    const list = document.getElementById('article-list');
+    list.innerHTML = sorted.slice(0,6).map((a,i)=>`
+      <a href="/articles/${a.slug}" class="arow">
+        <div class="anum">0${i+1}</div>
+        <div class="abody"><h3>${a.title}</h3><p>${a.category} · ${a.readTime} · ${a.date}</p></div>
+        <div class="aarrow">→</div>
+      </a>`).join('');
+
+  } catch(e) {
+    document.getElementById('featured-grid').innerHTML = '<p style="color:var(--tm);padding:1rem">Articles loading soon.</p>';
+    document.getElementById('article-list').innerHTML = '<p style="color:var(--tm);padding:1rem">Articles loading soon.</p>';
+  }
+}
+
+loadArticles();
+
+document.getElementById('nl-btn').addEventListener('click', () => {
+  const inp = document.getElementById('nl-email');
+  if (inp.value.includes('@')) {
+    document.getElementById('nl-btn').textContent = "You're in ✓";
+    document.getElementById('nl-btn').style.background = '#085041';
+    inp.value = '';
+  }
+});
+</script>
+</body>
+</html>
